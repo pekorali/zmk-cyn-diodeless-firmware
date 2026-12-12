@@ -1,6 +1,6 @@
 file_format: "1"
 id: sofle_diodless
-name: Sofle Diodless (Hybrid Matrix)
+name: Sofle Diodless Rev2 (Hybrid Matrix)
 type: shield
 url: https://github.com/
 requires: [pro_micro]

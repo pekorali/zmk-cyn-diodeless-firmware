@@ -4,10 +4,10 @@
  */
 
 /*
- * sofle_diodless LEFT (CENTRAL half) — nice!nano v2
+ * sofle_diodless LEFT (CENTRAL half) — nice!nano v2, REV2
  *
- *  15 GPIO:
- *    11 матрицы (5 ROW + 6 COL) + 4 прямых
+ *  14 GPIO:
+ *    11 матрицы (5 ROW + 6 COL) + 3 прямых
  *
  *  ┌──────────┬────────┬────────┬────────┬────────┬────────┐
  *  │ ROW0 P0.20│ COL0   │ COL1   │ COL2   │ COL3   │ COL4/5 │
@@ -18,14 +18,13 @@
  *        col   0      1      2      3      4      5
  *   row 0      `      1      2      3      4      5
  *   row 1      ESC    Q      W      E      R      T
- *   row 2 ★    TAB    A      S      D      F      G
+ *   row 2      TAB    A      ---    D      ---    G
  *   row 3      SHIFT  Z      X      C      V      B
- *   row 4 ★★   ---   ALT    CTRL   ---    ---    ---
- *   row 5 🔴   GUI    LOWER  ENTER  ENC_BTN ---    ---
+ *   row 4      GUI    ---    S      ENC    F      ALT
+ *   row 5 🔴   CTRL   LOWER  ENTER  ---    ---    ---
  *
- *   ★  home row (изолированный ROW-пин P0.24)
- *   ★★ ROW4 занят только ALT и CTRL
- *   🔴 прямой GPIO на GND — ghosting невозможен
+ *   S/F перенесены в row4; ENC_BTN — матричная клавиша RC(4,3).
+ *   🔴 прямой GPIO на GND — ghosting невозможен.
  */
 
 #include "sofle_diodless.dtsi"
@@ -36,22 +35,22 @@
  */
 &kscan_matrix {
     col-gpios
-        = <&gpio1  4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL0  P1.04 (B4)  ` ESC TAB SHIFT */
-        , <&gpio1  6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL1  P1.06 (B5)  1  Q   A    Z     */
-        , <&gpio0 31 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL2  P0.31 (F4)  2  W   S    X     */
-        , <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL3  P0.29 (F5)  3  E   D    C     */
-        , <&gpio0  2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL4  P0.02 (F6)  4  R   F    V     */
-        , <&gpio1 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL5  P1.15 (F7)  5  T   G    B     */
+        = <&gpio1  4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL0  P1.04 (B4)  ` ESC TAB SHIFT GUI */
+        , <&gpio1  6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL1  P1.06 (B5)  1  Q   A    Z     --- */
+        , <&gpio0 31 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL2  P0.31 (F4)  2  W   ---  X     S   */
+        , <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL3  P0.29 (F5)  3  E   D    C     ENC */
+        , <&gpio0  2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL4  P0.02 (F6)  4  R   ---  V     F   */
+        , <&gpio1 15 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>   /* COL5  P1.15 (F7)  5  T   G    B     ALT */
         ;
 };
 
 /*
- *  Прямые клавиши занимают колонки 0..3 строки 5 (col-offset = 0
+ *  Прямые клавиши занимают колонки 0..2 строки 5 (col-offset = 0
  *  задан в sofle_diodless.dtsi):
- *    P1.13 -> (5,0) GUI
+ *    P1.13 -> (5,0) CTRL
  *    P1.11 -> (5,1) LOWER
  *    P0.10 -> (5,2) ENTER
- *    P0.09 -> (5,3) ENC_BTN
+ *  P0.09 в rev2 не используется: ENC_BTN теперь в матрице (4,3).
  */
 
 /* Энкодер левой половины: A = P1.08, B = P1.09 */
